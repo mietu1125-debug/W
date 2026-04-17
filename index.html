@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>關卡價完整試算器</title>
+
+<style>
+body {
+    background:#0f172a;
+    color:white;
+    font-family:Arial;
+    padding:15px;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+}
+
+.card{
+    background:#1e293b;
+    padding:15px;
+    margin-top:15px;
+    border-radius:10px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:6px 0;
+    border-radius:8px;
+    border:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#ef4444;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+.green{color:#22c55e;}
+.yellow{color:#facc15;}
+.red{color:#ef4444;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📈 法人成本關卡價試算器</h2>
+
+<div class="card">
+
+<label>股票名稱</label>
+<input id="stock" value="2330 台積電">
+
+<label>外資成本</label>
+<input id="cost" type="number" value="105.6">
+
+<label>目前股價</label>
+<input id="price" type="number" value="98.8">
+
+<button onclick="calc()">開始計算</button>
+
+<div id="result"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function calc(){
+
+let cost = parseFloat(document.getElementById("cost").value);
+let price = parseFloat(document.getElementById("price").value);
+
+// 關卡計算
+let breakout = cost * 1.04;
+let level1 = cost * 1.2;
+let level2 = cost * 1.4;
+let level3 = cost * 1.7;
+
+// 狀態判斷
+let status = "";
+let advice = "";
+
+if(price < cost){
+    status = "法人仍在吸籌";
+    advice = "👉 可觀察或分批布局";
+}
+else if(price < breakout){
+    status = "接近突破";
+    advice = "👉 注意是否放量突破";
+}
+else if(price < level1){
+    status = "突破初期";
+    advice = "👉 可順勢做多";
+}
+else if(price < level2){
+    status = "進入關卡一區間";
+    advice = "👉 可能盤整3~5天";
+}
+else if(price < level3){
+    status = "進入關卡二";
+    advice = "👉 震盪加劇，勿追高";
+}
+else{
+    status = "關卡三以上（高風險區）";
+    advice = "👉 注意出貨 / 分批獲利了結";
+}
+
+// 顯示結果
+document.getElementById("result").innerHTML = `
+<div class="card">
+
+📊 <b>關卡價</b><br><br>
+
+突破點：<span class="yellow">${breakout.toFixed(2)}</span><br>
+關卡一：<span class="green">${level1.toFixed(2)}</span><br>
+關卡二：<span class="green">${level2.toFixed(2)}</span><br>
+關卡三：<span class="red">${level3.toFixed(2)}</span><br><br>
+
+📍 狀態：${status}<br>
+💡 建議：${advice}
+
+</div>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
